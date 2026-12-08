@@ -364,12 +364,19 @@ function observe(){
   els.forEach(e=>io.observe(e));
 }
 
-/* nama tamu dari #nama-tamu */
-function guest(){
-  let n=''; try{n=decodeURIComponent(location.hash.slice(1)).replace(/[-_+]+/g,' ').trim();}catch(e){}
-  if(['beranda','hitung','pesan','acara','penutup'].includes(n.toLowerCase())) return;
-  $('guest').textContent=n?n.slice(0,60):'Bapak/Ibu/Rekan sekalian';
+/* Nama tamu dari tautan undangan */
+function guest() {
+  const params = new URLSearchParams(window.location.search);
+  const nama = params.get('to');
+  const elemen = document.getElementById('guest');
+
+  if (elemen) {
+    elemen.textContent = nama
+      ? nama.trim()
+      : 'Bapak/Ibu/Rekan sekalian';
+  }
 }
+
 guest();
 
 /* hitung mundur */
